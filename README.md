@@ -1,92 +1,133 @@
 <div align="center">
-  <img src="public/keyclaim-icon.png" width="156" alt="KeyClaim · 键来图标">
-  <h1>KeyClaim · 键来</h1>
-  <p>三台电脑各用自己的鼠标，一把 MX Keys 自动跟随你正在使用的 Windows 或 Mac。</p>
-  <p><a href="https://github.com/s840207702/KeyClaim/releases">下载安装包</a> · <a href="docs/ARCHITECTURE.md">实现原理</a> · <a href="CONTRIBUTING.md">开发与贡献</a> · <a href="LICENSE">MIT 许可证</a></p>
+
+<img src="public/keyclaim-icon.png" width="112" alt="KeyClaim · 键来的图标">
+
+# KeyClaim · 键来
+
+**一把 MX Keys，跟着你正在用的电脑走。**
+
+三台电脑各用各的鼠标，动了哪台的鼠标，键盘就自动切到哪台。<br>
+只在你家的局域网里打招呼，不转发鼠标、按键和剪贴板。
+
+<sub>Windows · macOS（M 系列芯片）　·　MIT 开源　·　不是罗技官方产品</sub>
+
+[下载](https://github.com/s840207702/KeyClaim/releases/latest) · [第一次配对](#第一次配对) · [怎么做到的](#怎么做到的) · [遇到问题](#遇到问题) · [参与开发](CONTRIBUTING.md)
+
+<br>
+
+<img src="docs/assets/keyclaim-home-rounded.png" width="404" alt="键来的主界面：三个通道和自动跟随开关">
+
 </div>
 
-<p align="center">
-  <img src="docs/assets/keyclaim-home.png" width="404" alt="KeyClaim 三通道与常用开关界面示例">
-</p>
+## 为什么做它
 
-KeyClaim 检测本机鼠标或触控板活动，通过局域网通知当前持有键盘的电脑，让它把 MX Keys 切到目标通道。**它不转发鼠标指针、按键内容或剪贴板**，也不是 Logitech 官方产品。
+一张桌子三台电脑：Mac mini、Windows、MacBook Pro，键盘只想用一把。MX Keys 自带的 Easy-Switch 每次都得伸手按，键来把这一下省掉：
 
-## 下载安装
+- **动哪台就切到哪台**：本机鼠标或触控板一动，键盘自动归位。
+- **只传“该切了”**：不转发鼠标指针、按键内容和剪贴板，也不记录按键。
+- **没有账号和云**：配置和配对码只存在你的电脑上，没有遥测，也没有公网中转。
 
-从 [GitHub Releases](https://github.com/s840207702/KeyClaim/releases) 下载，不需要安装 Node.js 或 Rust。
+## 下载
 
-| 平台 | 当前公开安装包 | 安装方法 |
-| --- | --- | --- |
-| Windows 10 / 11 x64 | [KeyClaim_0.3.0_x64-setup.exe](https://github.com/s840207702/KeyClaim/releases/download/v0.3.0/KeyClaim_0.3.0_x64-setup.exe) | 退出旧版后运行安装向导；需要 WebView2 Runtime |
-| macOS Apple Silicon | [KeyClaim_0.3.0_aarch64.dmg](https://github.com/s840207702/KeyClaim/releases/download/v0.3.0/KeyClaim_0.3.0_aarch64.dmg) | 打开 DMG，将 KeyClaim.app 拖入 Applications |
+到[发布页](https://github.com/s840207702/KeyClaim/releases/latest)按电脑选一个，不需要装 Node.js 或 Rust：
 
-当前公开稳定版本为 0.3.0，支持三机联动。macOS 仅提供 Apple Silicon 包，完整最低系统版本兼容性尚未逐一验证。
+| 你的电脑 | 下载哪个 | 怎么装 |
+| :--- | :--- | :--- |
+| Windows 10 / 11，64 位 | 名字带 `x64-setup.exe` 的 | 先退出旧版，再运行安装向导；需要 WebView2 Runtime |
+| Mac，M 系列芯片 | 名字带 `aarch64.dmg` 的 | 打开 DMG，把 KeyClaim.app 拖进“应用程序” |
 
-Windows 安装包未签名，Mac 包未经过 Apple 公证，系统可能提示或阻止打开。请核对 Release 的 `SHA256SUMS.txt`，并一并保留许可证附件；不要关闭 SmartScreen、Gatekeeper 等系统安全保护。
+现在支持三台电脑联动。Mac 只有 M 系列芯片的安装包，最低能用到哪个系统版本还没逐一验证。
+
+<details>
+<summary><b>第一次打开，被系统拦住了</b></summary>
+<br>
+
+Windows 安装包没有签名，Mac 安装包没有经过苹果公证，系统可能会提示或阻止打开。请先核对发布页里的 `SHA256SUMS.txt`，并把许可证附件一起留着；不要为此关掉 SmartScreen、Gatekeeper 这些系统保护。
+
+</details>
 
 ## 适合哪些设备
 
-| 项目 | 当前实机使用范围 |
-| --- | --- |
-| 键盘 | MX Keys，通过支持切换主机功能的 Logitech 接收器分别连接三台电脑 |
-| 系统 | Windows x64 + macOS Apple Silicon |
-| 鼠标 | Windows 使用 MX Master 3，Mac 使用 MX Master 3S 或内置触控板 |
-| 通道 | Mac mini 为 1、Windows 为 2、MacBook Pro 为 3 |
-| 网络 | 可信的同一局域网，三端在线并可处理后台任务 |
+| | 实际用过的 |
+| :--- | :--- |
+| 键盘 | MX Keys，用支持切换主机的罗技接收器分别连三台电脑 |
+| 电脑 | Windows x64、M 系列芯片的 Mac |
+| 鼠标 | Windows 上 MX Master 3，Mac 上 MX Master 3S 或自带触控板 |
+| 通道 | Mac mini 是 1，Windows 是 2，MacBook Pro 是 3 |
+| 网络 | 同一个可信的局域网，三台都开着、能在后台运行 |
 
-鼠标只用于检测本地活动，不需要具备 MX 系列切换能力；其他鼠标可能适用，但未逐一验证。其他键盘、MX Keys S、Bolt 键盘、纯蓝牙、Intel Mac 和 Linux 不在当前实机验收范围内。
+鼠标只用来判断你在用哪台，不需要 MX 系列的切换功能；别的鼠标也许能用，没有逐一试过。MX Keys S、Bolt 键盘、纯蓝牙连接、Intel Mac 和 Linux 还没有实机验证。
 
-## 首次配对
+## 第一次配对
 
-1. 先用键盘的 Easy-Switch 将三台电脑分别配到通道 1、2、3，确认手动切换正常。
-2. 三端安装并启动 KeyClaim，点击右上角齿轮进入设置。
-3. 将 Mac mini 设为通道 1、Windows 设为通道 2、MacBook Pro 设为通道 3；三端填写完全相同的自定义随机配对码，建议不少于 32 个随机字符。
-4. 按系统提示允许两台 Mac 的输入监控、本地网络访问，并确认系统允许三端局域网通信。
-5. 开启“自动跟随”，依次在三台电脑移动鼠标或触控板，检查键盘是否真正归位。
+1. 先用键盘上的 Easy-Switch，把三台电脑分别配到通道 1、2、3，确认手动切换没问题。
+2. 三台都装好键来并打开，点右上角的齿轮进入设置。
+3. Mac mini 选通道 1，Windows 选 2，MacBook Pro 选 3；三台填**完全一样**的配对码，建议用 32 个以上的随机字符。
+4. 按系统提示，给两台 Mac 开“输入监控”和“本地网络”权限，并确认三台之间能在局域网里互相访问。
+5. 打开“自动跟随”，依次动一动每台的鼠标或触控板，看键盘有没有真的切过去。
 
-软件配对码是局域网消息的校验凭据，**不能代替键盘与接收器的硬件配对**。已有受支持设备通常只需设置，不需要修改源码。
+配对码只用来校验局域网里的消息，**代替不了键盘和接收器之间的硬件配对**。已经支持的设备一般只要设置，不用改代码。
 
-设置页支持 `Ctrl+,` / `⌘,` 打开、`Esc` 返回；“取消”不会保存修改。每台电脑只设置自己的通道，其他主机会通过同一配对码在局域网中自动发现。
+<details>
+<summary><b>设置页的小细节</b></summary>
+<br>
 
-Windows 关闭窗口后仍驻留托盘；Mac 默认驻留菜单栏、不占 Dock。通过设置页“退出键来”结束应用，三端均可开启开机自启。
+- `Ctrl+,` / `⌘,` 打开设置，`Esc` 返回，“取消”不保存。
+- 每台电脑只设自己的通道，其他电脑靠同一个配对码在局域网里自动找到。
+- Windows 关掉窗口后留在托盘；Mac 默认留在菜单栏，不占 Dock。要彻底退出，在设置页点“退出键来”。三台都能开开机自启。
 
-## 工作方式与限制
+</details>
+
+## 怎么做到的
 
 ```text
-目标电脑检测本地输入 → 局域网召回请求 → 当前持有方切换键盘 → 目标方确认键盘上线
+你动了这台的鼠标 → 在局域网里喊一声 → 正拿着键盘的那台把键盘切过来 → 这台确认键盘到了
 ```
 
-- TCP 是主链路，UDP 广播辅助发现，默认端口均为 `45823`；Windows 会在本地 `/24` 网段寻找并保持两条远端连接。
-- 0.3.0 增加三主机状态集合、通道 1 适配、双远端 TCP 发现与“仅当前持有键盘的主机执行切换”，避免第三台设备重复响应。
-- 配对码用于签名校验；消息有时效和重复请求检查，但通信不加密。配置及配对码保存在本机，没有云账号、遥测或公网中继。
-- macOS 使用原生输入监听，Windows 使用 Raw Input；不记录按键内容。
-- 当前持有方深度休眠时，仍需用 Easy-Switch 手动切换。
-- 0.2.9 修复 macOS 后台键盘探测的临时对象积累，避免长时间运行后内存持续增长；两端通信协议和切换逻辑保持兼容。
-- 0.2.8 修复过早判定召回超时、重试被去重记录阻止，以及 Mac 接收器读取被无关消息干扰的问题；成功仍须由目标接收器确认键盘上线。
-- 0.2.8 已验证现有双机的安装启动、单进程、端口、握手和双向实机切换；当时 7 次切换全部到达目标通道，未再记录召回超时，但尚未完成长期稳定性与全部兼容性验收。
+- 主要走 TCP，UDP 广播帮忙找到其他电脑，端口都是 `45823`。Windows 会在本地 `/24` 网段里找另外两台，并一直保持连接。
+- 只有当前拿着键盘的那台会去切，第三台不会跟着重复响应。
+- 消息用配对码签名，带时效、防重复，但**通信没有加密**，请只在可信的局域网里用。
+- Mac 用系统自带的输入监听，Windows 用 Raw Input，都不记录按键内容。
+- 拿着键盘的那台深度休眠时，还是得按 Easy-Switch 手动切。
 
-详见 [技术架构](docs/ARCHITECTURE.md)、[设计规格](docs/design/SPEC.md) 与 [安全说明](SECURITY.md)。
+更多细节见[技术架构](docs/ARCHITECTURE.md)、[设计规格](docs/design/SPEC.md)和[安全说明](SECURITY.md)。
 
-## 排查与反馈
+<details>
+<summary><b>最近几版改了什么</b></summary>
+<br>
 
-先确认手动切换正常、配对码一致、通道互相对应、键盘已唤醒，以及接收器、网络与权限可用。关闭“自动跟随”即可停止自动召回。
+- **0.3.0**：记住三台电脑的状态，适配通道 1，Windows 同时连两台远端；只让当前拿着键盘的那台执行切换，第三台不会重复响应。
+- **0.2.9**：修好 Mac 在后台探测键盘时临时对象越积越多的问题，长时间运行内存不再一直涨；两端的通信和切换方式不变。
+- **0.2.8**：修好召回超时判断过早、重试被去重记录挡住、Mac 读接收器被无关消息干扰这三个问题；成功与否仍以目标接收器确认键盘上线为准。当时在两台电脑上验证了安装启动、单进程、端口、握手和双向切换，7 次切换全部到位，没再出现召回超时；长期稳定性和全部兼容性还没验收完。
 
-Windows 在源码目录运行只读诊断：
+</details>
+
+## 遇到问题
+
+先确认这几样：手动切换正常、三台的配对码一样、通道和电脑对得上、键盘是醒着的，接收器、网络和权限都可用。想停下来，关掉“自动跟随”就行。
+
+Windows 上可以在源码目录跑一个只读的诊断：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\diagnose-windows.ps1
 ```
 
-脚本检查进程、UDP、防火墙、网卡和设备，不修改设置，不输出配对码明文；它不检查 TCP。公开反馈前仍须删除配对码指纹、主机名、IP、设备标识等个人信息。
+它检查进程、UDP、防火墙、网卡和设备，不改任何设置，也不输出配对码明文；它不查 TCP。公开贴出结果前，请删掉配对码指纹、主机名、IP、设备标识这些个人信息。
 
-`scripts/repair-windows-network.ps1` 会请求管理员权限，创建本地子网 UDP 入站规则并重启应用；它不处理 TCP 或出站规则，只应在确认需要时使用，不要关闭整个防火墙。
+`scripts/repair-windows-network.ps1` 会请求管理员权限，为本地子网建一条 UDP 入站规则并重启应用。它不处理 TCP 和出站规则，确认需要时再用，别把整个防火墙关掉。
 
-普通问题请提交 [Issue](https://github.com/s840207702/KeyClaim/issues)，安全问题按 [SECURITY.md](SECURITY.md) 私下报告。
+一般的问题请提 [Issue](https://github.com/s840207702/KeyClaim/issues)，安全问题按 [SECURITY.md](SECURITY.md) 私下报告。
 
-## 开发与许可证
+## 开发和许可证
 
-构建依赖、目录职责、检查命令与本地发布方法统一放在 [开发与贡献说明](CONTRIBUTING.md)。GitHub Actions 保持关闭，不会因提交自动构建。
+构建要装什么、目录怎么分、怎么检查、怎么在本地打包，都写在[开发与贡献说明](CONTRIBUTING.md)里。GitHub Actions 是关着的，提交代码不会自动构建。
 
-macOS 上可在接收器与键盘在线、已允许输入监控的情况下运行 `npm run test:memory`。该检查预热后读取键盘状态 500 次，限制堆内存增长，不切换通道；缺少权限或硬件时以退出码 77 表示未运行，不视为通过。
+<details>
+<summary><b>Mac 上的内存检查</b></summary>
+<br>
 
-自有代码采用 [MIT License](LICENSE)，允许修改、分发和商用，须保留版权及许可声明，不提供担保。HID++ 协议与部分 Mac 接收器逻辑参考 [mxswitch](https://github.com/marcocosta97/mxswitch)，第三方声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。历史开源检查见 [开源准备记录](docs/OPEN_SOURCE_READINESS.md)。
+接收器和键盘在线、已经允许输入监控时，可以运行 `npm run test:memory`。它预热后读 500 次键盘状态，限制堆内存的增长，不会切换通道。缺权限或缺硬件时以退出码 77 表示“没跑”，不算通过。
+
+</details>
+
+自己写的代码用 [MIT 许可证](LICENSE)：可以改、可以分发、可以商用，保留版权和许可声明即可，不提供担保。HID++ 协议和部分 Mac 接收器逻辑参考了 [mxswitch](https://github.com/marcocosta97/mxswitch)，第三方声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)，开源前做过的检查见[开源准备记录](docs/OPEN_SOURCE_READINESS.md)。
